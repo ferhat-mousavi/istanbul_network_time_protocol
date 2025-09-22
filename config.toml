@@ -1,0 +1,56 @@
+# Istanbul NTP Server Configuration
+
+[server]
+# Server bind address (0.0.0.0 = all interfaces)
+host = "0.0.0.0"
+
+# Server port (123 = standard NTP port, requires root)
+port = 10123
+
+# Server stratum level (2 = secondary server)
+stratum = 2
+
+# Reference identifier (4 characters max)
+reference_id = "IST"
+
+[timezone]
+# Target timezone to serve
+timezone = "Europe/Istanbul"
+
+# Alternative timezone for testing (optional)
+# test_timezone = "Europe/London"
+
+[logging]
+# Log level (DEBUG, INFO, WARNING, ERROR)
+level = "INFO"
+
+# Log file path
+file = "logs/istanbul-ntp.log"
+
+# Enable console logging
+console = true
+
+# Log rotation (in days)
+rotation_days = 30
+
+[security]
+# Enable rate limiting per IP (requests per minute)
+rate_limit_per_ip = 60
+
+# Enable request logging (can be verbose)
+log_requests = true
+
+# Allowed client networks (CIDR format, array)
+# Leave empty array to allow all
+# allowed_networks = ["192.168.0.0/16", "10.0.0.0/8"]
+allowed_networks = []
+
+[performance]
+# Maximum concurrent connections
+max_connections = 1000
+
+# Socket timeout in seconds
+socket_timeout = 5
+
+# Thread pool size (0 = unlimited)
+thread_pool_size = 100
